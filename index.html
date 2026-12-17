@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PaperLantern</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #fdf6e3;
+    color: #333;
+}
+
+header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #c2b280;
+    background-color: #fcf4d6;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em;
+    color: #5a4b3c;
+}
+
+header h3 {
+    margin: 0;
+    font-size: 1em;
+    color: #5a4b3c;
+}
+
+.write-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #fcf4d6; /* warm paper tone */
+    color: #5a4b3c;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid #c2b280;
+    border-radius: 4px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.write-button:hover {
+    background-color: #fdf6e3;
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    color: #5a4b3c;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #c2b280;
+    border-radius: 3px;
+    font-family: 'Georgia', serif;
+    font-size: 1em;
+    background-color: #fff8e7;
+}
+
+.story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.story {
+    background-color: #fff8e7;
+    padding: 12px;
+    border-left: 4px solid #c2b280;
+    border-radius: 3px;
+}
+
+.story h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.2em;
+    color: #5a4b3c;
+}
+
+.story p {
+    margin: 2px 0;
+    font-size: 0.95em;
+    color: #4b3a2f;
+}
+
+.story a {
+    color: #5a4b3c;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 5px;
+    font-size: 0.7em;
+    color: #5a4b3c;
+    border-top: 1px solid #c2b280;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>PaperLantern</h1>
+    <h3>A home for all the unsaid thoughts and unsent letters</h3>
+    <a href="write.html" class="write-button">Write Something</a>
+</header>
+
+<main>
+    <h2>Papers Around the Lantern</h2>
+
+    <input type="text" id="search" placeholder="Search papers by title...">
+
+    <div class="story-list" id="story-list">
+        <!-- Papers will be dynamically added here -->
+    </div>
+</main>
+
+<footer>
+    © 2026 PaperLantern
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGjEKrNw9YywuwcyE-RthuKRRssh1EZOg",
+    authDomain: "paperlantern-cb8a0.firebaseapp.com",
+    projectId: "paperlantern-cb8a0",
+    storageBucket: "paperlantern-cb8a0.firebasestorage.app",
+    messagingSenderId: "176866707931",
+    appId: "1:176866707931:web:d5eeabc5de70327a1b7ffe",
+    measurementId: "G-B855RS6YJM"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // make Firestore accessible in app.js
+  window.db = db;
+  window.addDoc = addDoc;
+  window.collection = collection;
+  window.getDocs = getDocs;
+</script>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

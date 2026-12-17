@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Paper - PaperLantern</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #fdf6e3;
+    color: #333;
+}
+
+header {
+    padding: 20px;
+    background-color: #fcf4d6;
+    border-bottom: 2px solid #c2b280;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em;
+    color: #5a4b3c;
+}
+
+main {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+h2 {
+    color: #5a4b3c;
+}
+
+p {
+    font-size: 1em;
+    line-height: 1.5em;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 5px;
+    font-size: 0.7em;
+    color: #5a4b3c;
+    border-top: 1px solid #c2b280;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>PaperLantern</h1>
+</header>
+
+<main>
+    <h2 id="story-title">Loading...</h2>
+    <p id="story-description"></p>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGjEKrNw9YywuwcyE-RthuKRRssh1EZOg",
+    authDomain: "paperlantern-cb8a0.firebaseapp.com",
+    projectId: "paperlantern-cb8a0",
+    storageBucket: "paperlantern-cb8a0.firebasestorage.app",
+    messagingSenderId: "176866707931",
+    appId: "1:176866707931:web:d5eeabc5de70327a1b7ffe",
+    measurementId: "G-B855RS6YJM"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // make Firestore accessible in app.js
+  window.db = db;
+  window.addDoc = addDoc;
+  window.collection = collection;
+  window.getDocs = getDocs;
+</script>
+<footer>
+    © 2026 PaperLantern
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

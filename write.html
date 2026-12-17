@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Write a Paper - PaperLantern</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', 'Times New Roman', serif;
+        background-color: #fdf6e3; /* paper cream */
+        color: #333;
+    }
+
+    header {
+        padding: 20px;
+        background-color: #fcf4d6;
+        border-bottom: 2px solid #c2b280;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2em;
+        color: #5a4b3c;
+    }
+
+    main {
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    h2 {
+        font-size: 1.5em;
+        color: #5a4b3c;
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #5a4b3c;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #c2b280;
+        border-radius: 3px;
+        background-color: #fff8e7;
+        font-family: 'Georgia', serif;
+        font-size: 1em;
+    }
+
+    textarea {
+        height: 200px;
+        resize: vertical;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background-color: #fdf6e3;
+        color: #5a4b3c;
+        border: 1px solid #5a4b3c;
+        border-radius: 3px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #fcf4d6;
+    }
+
+    footer {
+        text-align: center;
+        padding: 5px;
+        font-size: 0.7em;
+        color: #5a4b3c;
+        border-top: 1px solid #c2b280;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <h1>PaperLantern</h1>
+    </header>
+
+    <main>
+        <h2>Write a New Paper</h2>
+        <form id="story-form">
+            <label for="title">Paper Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter your paper title..." required>
+
+            <label for="description">What is it about?</label>
+            <textarea id="description" name="description" placeholder="Write a short summary..." required></textarea>
+
+            <label for="chapter">Chapter</label>
+            <textarea id="chapter" name="chapter" placeholder="Start your paper here..." required></textarea>
+
+            <button type="submit">Publish Paper</button>
+        </form>
+    </main>
+
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGjEKrNw9YywuwcyE-RthuKRRssh1EZOg",
+    authDomain: "paperlantern-cb8a0.firebaseapp.com",
+    projectId: "paperlantern-cb8a0",
+    storageBucket: "paperlantern-cb8a0.firebasestorage.app",
+    messagingSenderId: "176866707931",
+    appId: "1:176866707931:web:d5eeabc5de70327a1b7ffe",
+    measurementId: "G-B855RS6YJM"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // make Firestore accessible in app.js
+  window.db = db;
+  window.addDoc = addDoc;
+  window.collection = collection;
+  window.getDocs = getDocs;
+</script>
+    <footer>
+        © 2026 PaperLantern
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
