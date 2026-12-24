@@ -1,6 +1,6 @@
 // --- FIREBASE SETUP ---
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDGjEKrNw9YywuwcyE-RthuKRRssh1EZOg",
@@ -15,6 +15,14 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+// --- DATE HELPER ---
+function formatDate(value){
+    if(!value) return "";
+    const d = typeof value.toDate === "function" ? value.toDate() : new Date(value);
+    if(isNaN(d)) return "";
+    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
 
 // --- DISPLAY STORIES ON INDEX ---
 const storyList = document.getElementById("story-list");
@@ -72,7 +80,8 @@ if(storyForm){
                     title,
                     title_lowercase: title.toLowerCase(), // for search
                     description,
-                    content
+                    content,
+                    createdAt: serverTimestamp() // the server writes the date, so a wrong phone clock can't change it
                 });
                 alert("Story published!");
                 storyForm.reset();
@@ -102,6 +111,15 @@ if(document.getElementById("story-title")){
             const story = querySnapshot.docs[0].data();
             document.getElementById("story-title").textContent = story.title;
             document.getElementById("story-description").textContent = story.content;
+
+            const when = formatDate(story.createdAt);
+            if(when){
+                const dateEl = document.createElement("p");
+                dateEl.id = "story-date";
+                dateEl.textContent = "Written on " + when;
+                dateEl.style.cssText = "font-style:italic;font-size:0.85em;color:#8a7757;margin-top:24px;";
+                document.getElementById("story-description").insertAdjacentElement("afterend", dateEl);
+            }
         } else {
             document.getElementById("story-title").textContent = "Story Not Found";
             document.getElementById("story-description").textContent = "";
